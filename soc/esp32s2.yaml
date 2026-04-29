@@ -1,0 +1,67 @@
+# ESP32-S2 memory schema
+
+memory:
+  name: SRAM0
+  size: 32k
+  bus:
+    name: IRAM
+    start: 0x40020000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x3ffb0000
+    display: left
+
+memory:
+  name: SRAM1
+  size: 288k
+  bus:
+    name: IRAM
+    start: 0x40028000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x3ffb8000
+    display: right
+
+separator:
+  name: Mapped memory
+
+memory:
+  name: I-CACHE
+  size: 4M
+  bus:
+    name: DROM
+    start: 0x3f000000
+    display: right
+
+memory:
+  name: D-CACHE
+  size: 10752k
+  bus:
+    name: DROM
+    start: 0x3f500000
+    display: right
+
+separator:
+  name: Instruction cache
+
+memory:
+  name: I-CACHE
+  size: 7680k
+  bus:
+    name: IROM
+    start: 0x40080000
+    display: left
+
+separator:
+  name: Flash memory
+
+memory:
+  name: FLASH
+  size: 4M
+  bus:
+    name: SPI
+    start: 0x1000
+    display: right
+

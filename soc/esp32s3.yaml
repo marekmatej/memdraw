@@ -1,0 +1,96 @@
+# ESP32-S3 memory schema
+
+memory:
+  name: ROM0
+  size: 256k
+  bus:
+    name: IROM
+    start: 0x40000000
+    display: left
+
+memory:
+  name: ROM1
+  size: 128k
+  bus:
+    name: DROM
+    start: 0x3FF00000
+    display: right
+
+memory:
+  name: SRAM0
+  size: 32k
+  bus:
+    name: IRAM
+    start: 0x40370000
+    display: left
+
+memory:
+  name: SRAM1
+  size: 416k
+  bus:
+    name: IRAM
+    start: 0x40378000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x3FC88000
+    display: right
+
+memory:
+  name: SRAM2
+  size: 64k
+  bus:
+    name: DRAM
+    start: 0x3FCF0000
+    display: right
+
+memory:
+  name: RTCSLOW
+  size: 8k
+  bus:
+    name: IRAM
+    start: 0x50000000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x50000000
+    display: right
+
+memory:
+  name: RTCFAST
+  size: 8k
+  bus:
+    name: IRAM
+    start: 0x600FE000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x600FE000
+    display: right
+
+separator:
+  name: Mapped memory
+
+memory:
+  name: CACHE
+  size: 32M
+  bus:
+    name: IBUS
+    start: 0x42000000
+    display: left
+  bus:
+    name: DBUS
+    start: 0x3C000000
+    display: right
+
+separator:
+  name: Flash memory
+
+memory:
+  name: FLASH
+  size: 8M
+  bus:
+    name: SPI
+    start: 0x0
+    display: right
+

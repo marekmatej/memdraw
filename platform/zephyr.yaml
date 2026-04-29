@@ -1,0 +1,32 @@
+# Platform linker segment definitions for Zephyr build.
+# Same notation as SoC config: repeated top-level "segment:" entries.
+# begin/end are symbol names; input sections are derived from the map file.
+
+segment:
+  begin: _init_start
+  end: _iram_end
+
+segment:
+  begin: _data_start
+  end: _end
+
+segment:
+  begin: _stext
+  end: _etext
+
+segment:
+  begin: _image_rodata_start
+  end: _image_rodata_end
+
+# MCUboot
+segment:
+  begin: _init_start
+  end: _iram_seg_end
+
+segment:
+  begin: _loader_text_start
+  end: _iram_end
+
+segment:
+  begin: __data_start
+  end: _end
