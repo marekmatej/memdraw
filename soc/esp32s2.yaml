@@ -1,5 +1,28 @@
 # ESP32-S2 memory schema
 
+separator:
+  name: Internal memory
+
+memory:
+  name: ROM0
+  size: 64k
+  bus:
+    name: IROM
+    start: 0x40000000
+    display: left
+
+memory:
+  name: ROM1
+  size: 64k
+  bus:
+    name: IROM
+    start: 0x40010000
+    display: left
+  bus:
+    name: DROM
+    start: 0x40000000
+    display: right
+
 memory:
   name: SRAM0
   size: 32k

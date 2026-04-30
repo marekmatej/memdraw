@@ -1,5 +1,8 @@
 # ESP32-S3 memory schema
 
+separator:
+  name: Internal memory
+
 memory:
   name: ROM0
   size: 256k
