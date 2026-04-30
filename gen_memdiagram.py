@@ -191,23 +191,27 @@ def generate(items: List[Dict]) -> str:
 
         # Address markers for each bus mapping
         for bus in buses:
-            start  = int(bus.get('start', '0x0'), 16)
-            end    = start + size - 1
-            side   = bus.get('display', 'left')
-            sa, ea = fmt_addr(start), fmt_addr(end)
+            start    = int(bus.get('start', '0x0'), 16)
+            end      = start + size - 1
+            side     = bus.get('display', 'left')
+            rev      = bus.get('reversed', '').strip().lower() == 'true'
+            sa, ea   = fmt_addr(start), fmt_addr(end)
+            # reversed bus: start address is at the bottom, end at the top
+            top_lbl  = ea if rev else sa
+            bot_lbl  = sa if rev else ea
 
             if side == 'left':
-                lx = RECT_X - ADDR_LINE_W   # line/label left edge
+                lx = RECT_X - ADDR_LINE_W
                 cells.append(_dash_line(mgid, lx,  0, RECT_X, 0))
                 cells.append(_dash_line(mgid, lx,  h, RECT_X, h))
-                cells.append(_addr_label(mgid, sa, lx,    -ADDR_H, ADDR_LINE_W, 'left'))
-                cells.append(_addr_label(mgid, ea, lx, h-ADDR_H, ADDR_LINE_W, 'left'))
+                cells.append(_addr_label(mgid, top_lbl, lx,    -ADDR_H, ADDR_LINE_W, 'left'))
+                cells.append(_addr_label(mgid, bot_lbl, lx, h-ADDR_H, ADDR_LINE_W, 'left'))
             else:
-                rx = RECT_X + RECT_W        # line/label left edge
+                rx = RECT_X + RECT_W
                 cells.append(_dash_line(mgid, rx,  0, rx + ADDR_LINE_W, 0))
                 cells.append(_dash_line(mgid, rx,  h, rx + ADDR_LINE_W, h))
-                cells.append(_addr_label(mgid, sa, rx,    -ADDR_H, ADDR_LINE_W, 'left'))
-                cells.append(_addr_label(mgid, ea, rx, h-ADDR_H, ADDR_LINE_W, 'left'))
+                cells.append(_addr_label(mgid, top_lbl, rx,    -ADDR_H, ADDR_LINE_W, 'left'))
+                cells.append(_addr_label(mgid, bot_lbl, rx, h-ADDR_H, ADDR_LINE_W, 'left'))
 
         y += h + BLOCK_GAP
 
