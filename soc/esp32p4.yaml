@@ -1,0 +1,91 @@
+# ESP32-P4 memory schema
+
+separator:
+  name: Internal memory
+
+memory:
+  name: HP-ROM
+  size: 128k
+  bus:
+    name: IROM
+    start: 0x4FC00000
+    display: left
+  bus:
+    name: DROM
+    start: 0x4FC00000
+    display: right
+
+memory:
+  name: LP-ROM
+  size: 16k
+  bus:
+    name: IROM
+    start: 0x50100000
+    display: left
+  bus:
+    name: DROM
+    start: 0x50100000
+    display: right
+
+memory:
+  name: HP-SPM
+  size: 8k
+  bus:
+    name: IRAM
+    start: 0x30100000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x30100000
+    display: right
+
+memory:
+  name: HP-L2MEM
+  size: 768k
+  bus:
+    name: IRAM
+    start: 0x4FF00000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x4FF00000
+    display: right
+
+memory:
+  name: LP-SRAM
+  size: 32k
+  bus:
+    name: IRAM
+    start: 0x50108000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x50108000
+    display: right
+
+separator:
+  name: Mapped memory
+
+memory:
+  name: Ext.Flash
+  size: 64M
+  bus:
+    name: IROM
+    start: 0x40000000
+    display: left
+  bus:
+    name: DROM
+    start: 0x40000000
+    display: right
+
+memory:
+  name: Ext.RAM
+  size: 64M
+  bus:
+    name: IROM
+    start: 0x48000000
+    display: left
+  bus:
+    name: DROM
+    start: 0x48000000
+    display: right

@@ -1,0 +1,66 @@
+# ESP32-H2 memory schema
+
+separator:
+  name: Internal memory
+
+memory:
+  name: ROM
+  size: 128k
+  bus:
+    name: IROM
+    start: 0x40000000
+    display: left
+  bus:
+    name: DROM
+    start: 0x40000000
+    display: right
+
+memory:
+  name: HP-SRAM
+  size: 320k
+  bus:
+    name: IRAM
+    start: 0x40800000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x40800000
+    display: right
+
+memory:
+  name: LP-SRAM
+  size: 4k
+  bus:
+    name: IRAM
+    start: 0x50000000
+    display: left
+  bus:
+    name: DRAM
+    start: 0x50000000
+    display: right
+
+separator:
+  name: Mapped memory
+
+memory:
+  name: CACHE
+  size: 16M
+  bus:
+    name: IROM
+    start: 0x42000000
+    display: left
+  bus:
+    name: DROM
+    start: 0x42000000
+    display: right
+
+separator:
+  name: Flash memory
+
+memory:
+  name: FLASH
+  size: 4M
+  bus:
+    name: SPI
+    start: 0x0
+    display: right
